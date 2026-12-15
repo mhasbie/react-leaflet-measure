@@ -1,4 +1,4 @@
-/*! react-leaflet-measure v3.2.0 | MIT */
+/*! react-leaflet-measure v3.3.0 | MIT */
 'use strict';
 
 var react = require('react');

@@ -1,6 +1,10 @@
 react-leaflet-measure Changelog
 =========================
 
+## 3.3.0 (2026-12-15)
+
+* Breaking: remove the UMD bundles and the `unpkg`/`jsdelivr` package fields. Browser/CDN users should load the ESM bundle via an import map or an `+esm` CDN URL (see the standalone react-leaflet v5 example) instead of the `ReactLeafletMeasure` global.
+
 ## 3.2.0 (2026-12-15)
 
 * Bump package version to 3.2.0.
