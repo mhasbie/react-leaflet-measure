@@ -1,4 +1,4 @@
-/*! react-leaflet-measure v3.2.0 | MIT */
+/*! react-leaflet-measure v3.3.0 | MIT */
 import { useRef, useEffect } from 'react';
 import { useMapEvents } from 'react-leaflet';
 import L$1 from 'leaflet';

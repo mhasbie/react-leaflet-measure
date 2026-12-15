@@ -29,6 +29,10 @@ Coordinate, linear, and area measure control for [Leaflet](http://leafletjs.com)
 npm install react-leaflet-measure --save
 ```
 
+There is no UMD/global build. For browser use without a bundler, load the ESM
+bundle via an import map or an `+esm` CDN URL, as in the
+[standalone React-Leaflet v5 example](./example/react-leaflet-v5.html).
+
 ## Usage example
 
 ```javascript

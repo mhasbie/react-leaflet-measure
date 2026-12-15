@@ -1,5 +1,4 @@
 import esbuild from 'rollup-plugin-esbuild';
-import terser from '@rollup/plugin-terser';
 import { readFileSync } from 'node:fs';
 
 const pkg = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8'));
@@ -12,13 +11,6 @@ const external = [
 	'leaflet',
 	'react-leaflet',
 ];
-
-const globals = {
-	react: 'React',
-	'react-dom': 'ReactDOM',
-	leaflet: 'L',
-	'react-leaflet': 'ReactLeaflet',
-};
 
 const banner = `/*! ${pkg.name} v${pkg.version} | ${pkg.license} */`;
 
@@ -57,51 +49,23 @@ const esbuildPlugin = esbuild({
 	target: 'es2018',
 });
 
-export default [
-	{
-		input,
-		external,
-		plugins: [injectCss(), esbuildPlugin],
-		output: [
-			{
-				file: 'dist/index.js',
-				format: 'es',
-				sourcemap: true,
-				banner,
-			},
-			{
-				file: 'dist/index.cjs',
-				format: 'cjs',
-				sourcemap: true,
-				banner,
-				exports: 'default',
-			},
-		],
-	},
-	{
-		input,
-		external,
-		plugins: [injectCss(), esbuildPlugin],
-		output: [
-			{
-				file: 'dist/react-leaflet-measure.js',
-				format: 'umd',
-				name: 'ReactLeafletMeasure',
-				globals,
-				sourcemap: true,
-				banner,
-				exports: 'default',
-			},
-			{
-				file: 'dist/react-leaflet-measure.min.js',
-				format: 'umd',
-				name: 'ReactLeafletMeasure',
-				globals,
-				sourcemap: true,
-				banner,
-				exports: 'default',
-				plugins: [terser()],
-			},
-		],
-	},
-];
+export default {
+	input,
+	external,
+	plugins: [injectCss(), esbuildPlugin],
+	output: [
+		{
+			file: 'dist/index.js',
+			format: 'es',
+			sourcemap: true,
+			banner,
+		},
+		{
+			file: 'dist/index.cjs',
+			format: 'cjs',
+			sourcemap: true,
+			banner,
+			exports: 'default',
+		},
+	],
+};

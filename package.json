@@ -1,6 +1,6 @@
 {
 	"name": "react-leaflet-measure",
-	"version": "3.2.0",
+	"version": "3.3.0",
 	"description": "React wrapper of leaflet-measure. Coordinate, linear, and area measure control for Leaflet maps.",
 	"type": "module",
 	"main": "./dist/index.cjs",
@@ -13,8 +13,6 @@
 		},
 		"./package.json": "./package.json"
 	},
-	"unpkg": "./dist/react-leaflet-measure.min.js",
-	"jsdelivr": "./dist/react-leaflet-measure.min.js",
 	"sideEffects": [
 		"*.css",
 		"./src/leaflet-measure.js"
@@ -58,7 +56,6 @@
 	},
 	"devDependencies": {
 		"@playwright/test": "^1.56.1",
-		"@rollup/plugin-terser": "^1.1.0",
 		"@testing-library/dom": "^10.4.2",
 		"@testing-library/jest-dom": "^6.9.1",
 		"@testing-library/react": "^16.3.0",
