@@ -75,9 +75,24 @@ Refer [leaflet-measure control options](https://github.com/ljagis/leaflet-measur
 
 ## Tests
 
-Run the unit tests with `npm test` (or `npm run test:unit`). Install the Playwright
-Chromium browser once with `npx playwright install chromium`, then run browser tests
-with `npm run test:e2e` or run both suites with `npm run test:all`.
+Run the Vitest/React Testing Library unit suite with:
+
+```bash
+npm test
+```
+
+The Playwright tests run a local Leaflet fixture without external tile dependencies. Install the Chromium browser once, then run:
+
+```bash
+npx playwright install chromium
+npm run test:e2e
+```
+
+To run both suites:
+
+```bash
+npm run test:all
+```
 
 
 # Credits

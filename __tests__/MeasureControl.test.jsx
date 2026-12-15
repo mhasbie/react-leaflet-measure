@@ -1,6 +1,7 @@
 import React from 'react';
 import { act, render } from '@testing-library/react';
-import '@testing-library/jest-dom';
+import '@testing-library/jest-dom/vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { MapContainer, useMap } from 'react-leaflet';
 import L from 'leaflet';
 import MeasureControl from '../src/MeasureControl';
@@ -20,7 +21,7 @@ const MapCapture = ({ onMap }) => {
 
 describe('MeasureControl', () => {
 	afterEach(() => {
-		jest.restoreAllMocks();
+		vi.restoreAllMocks();
 	});
 
 	it('renders with the provided options and position', () => {
@@ -33,7 +34,7 @@ describe('MeasureControl', () => {
 			activeColor: '#db4a29',
 			completedColor: '#9b2d14',
 		};
-		const measureFactory = jest.spyOn(L.control, 'measure');
+		const measureFactory = vi.spyOn(L.control, 'measure');
 		const { container } = render(
 			<MapContainer {...mapOptions}>
 				<MeasureControl {...measureOptions} />
@@ -48,8 +49,8 @@ describe('MeasureControl', () => {
 	});
 
 	it('forwards measure events to the corresponding callbacks', () => {
-		const onMeasureStart = jest.fn();
-		const onMeasureFinish = jest.fn();
+		const onMeasureStart = vi.fn();
+		const onMeasureFinish = vi.fn();
 		let map;
 
 		render(
@@ -76,7 +77,7 @@ describe('MeasureControl', () => {
 	});
 
 	it('recreates the Leaflet control when options change and removes it on unmount', () => {
-		const measureFactory = jest.spyOn(L.control, 'measure');
+		const measureFactory = vi.spyOn(L.control, 'measure');
 		const renderMap = (position) => (
 			<MapContainer {...mapOptions}>
 				<MeasureControl position={position} />
@@ -84,12 +85,12 @@ describe('MeasureControl', () => {
 		);
 		const { container, rerender, unmount } = render(renderMap('topright'));
 		const firstControl = measureFactory.mock.results[0].value;
-		const firstRemove = jest.spyOn(firstControl, 'remove');
+		const firstRemove = vi.spyOn(firstControl, 'remove');
 
 		rerender(renderMap('bottomleft'));
 
 		const secondControl = measureFactory.mock.results[1].value;
-		const secondRemove = jest.spyOn(secondControl, 'remove');
+		const secondRemove = vi.spyOn(secondControl, 'remove');
 		expect(firstRemove).toHaveBeenCalledTimes(1);
 		expect(measureFactory).toHaveBeenCalledTimes(2);
 		expect(container.querySelector('.leaflet-control-measure').parentElement)
@@ -101,8 +102,8 @@ describe('MeasureControl', () => {
 	});
 
 	it('cancels an active measurement when the control is recreated', () => {
-		const onMeasureFinish = jest.fn();
-		const measureFactory = jest.spyOn(L.control, 'measure');
+		const onMeasureFinish = vi.fn();
+		const measureFactory = vi.spyOn(L.control, 'measure');
 		let map;
 		const renderMap = (position) => (
 			<MapContainer {...mapOptions}>
@@ -112,7 +113,7 @@ describe('MeasureControl', () => {
 		);
 		const { rerender } = render(renderMap('topright'));
 		const control = measureFactory.mock.results[0].value;
-		const mapMeasureFinish = jest.fn();
+		const mapMeasureFinish = vi.fn();
 		map.on('measurefinish', mapMeasureFinish);
 
 		act(() => {
