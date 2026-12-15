@@ -16,7 +16,8 @@
 	"unpkg": "./dist/react-leaflet-measure.min.js",
 	"jsdelivr": "./dist/react-leaflet-measure.min.js",
 	"sideEffects": [
-		"*.css"
+		"*.css",
+		"./src/leaflet-measure.js"
 	],
 	"files": [
 		"dist",
