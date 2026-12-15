@@ -1,6 +1,14 @@
 react-leaflet-measure Changelog
 =========================
 
+## 3.2.0 (2026-12-15)
+
+* Bump package version to 3.2.0.
+* Replace Babel, Jest, and Webpack with a Rollup build and Vitest unit tests.
+* Build ESM, CJS, and UMD bundles (including minified UMD) and modernize package metadata (`type`, `exports`, `main`/`module`, `unpkg`/`jsdelivr`, `files`, `sideEffects`).
+* Replace the webpack-based Playwright fixture build with an esbuild script.
+* Remove obsolete Babel/Webpack/Jest config and the `deepmerge` override.
+
 ## 3.1.0 (2026-11-15)
 
 * Remove unused dependencies.

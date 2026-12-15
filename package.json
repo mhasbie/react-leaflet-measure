@@ -1,20 +1,37 @@
 {
 	"name": "react-leaflet-measure",
-	"version": "3.1.0",
+	"version": "3.2.0",
 	"description": "React wrapper of leaflet-measure. Coordinate, linear, and area measure control for Leaflet maps.",
-	"main": "dist/react-leaflet-measure.min.js",
+	"type": "module",
+	"main": "./dist/index.cjs",
+	"module": "./dist/index.js",
+	"exports": {
+		".": {
+			"import": "./dist/index.js",
+			"require": "./dist/index.cjs",
+			"default": "./dist/index.js"
+		},
+		"./package.json": "./package.json"
+	},
+	"unpkg": "./dist/react-leaflet-measure.min.js",
+	"jsdelivr": "./dist/react-leaflet-measure.min.js",
+	"sideEffects": [
+		"*.css"
+	],
+	"files": [
+		"dist",
+		"README.md",
+		"LICENSE",
+		"CHANGELOG.md"
+	],
 	"scripts": {
-		"build": "npm run build:lib && npm run build:dist && npm run build:dev",
-		"build:dist": "webpack",
-		"build:dev": "webpack --mode development --output-path ./dist --output-filename react-leaflet-measure.js",
-		"build:lib": "npm run compile:lib",
-		"clean:lib": "rm -Rf ./lib",
-		"compile:lib": "babel ./src --out-dir lib",
+		"build": "rollup -c",
+		"clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true}); require('fs').rmSync('lib',{recursive:true,force:true});\"",
 		"prepublishOnly": "npm run build",
-		"test": "jest",
-		"test:unit": "jest",
+		"test": "vitest run",
+		"test:unit": "vitest run",
 		"test:e2e": "playwright test",
-		"test:e2e:build": "webpack --config webpack.e2e.config.js",
+		"test:e2e:build": "node scripts/build-e2e.mjs",
 		"test:all": "npm run test:unit && npm run test:e2e"
 	},
 	"repository": {
@@ -39,45 +56,19 @@
 		"react-leaflet": "^4.0.0 || ^5.0.0"
 	},
 	"devDependencies": {
-		"@babel/cli": "^7.28.3",
-		"@babel/core": "^7.28.5",
-		"@babel/plugin-transform-class-properties": "^7.27.1",
-		"@babel/preset-env": "^7.28.5",
-		"@babel/preset-react": "^7.28.5",
 		"@playwright/test": "^1.56.1",
+		"@rollup/plugin-terser": "^1.1.0",
+		"@testing-library/dom": "^10.4.2",
 		"@testing-library/jest-dom": "^6.9.1",
 		"@testing-library/react": "^16.3.0",
-		"babel-jest": "^29.7.0",
-		"babel-loader": "^10.0.0",
-		"css-loader": "^7.1.2",
-		"identity-obj-proxy": "^3.0.0",
-		"jest": "^29.7.0",
-		"jest-environment-jsdom": "^29.7.0",
+		"esbuild": "^0.28.2",
+		"jsdom": "^29.0.2",
 		"leaflet": "^1.9.4",
 		"react": "^19.3.1",
 		"react-dom": "^19.3.1",
 		"react-leaflet": "^5.0.0",
-		"style-loader": "^4.0.0",
-		"webpack": "^5.102.1",
-		"webpack-cli": "^6.0.1"
-	},
-	"overrides": {
-		"deepmerge": "4.1.1"
-	},
-	"jest": {
-		"collectCoverage": true,
-		"moduleNameMapper": {
-			"\\.(css|less|scss|sass)$": "identity-obj-proxy"
-		},
-		"testEnvironment": "jsdom",
-		"transform": {
-			"^.+\\.[jt]sx?$": "babel-jest"
-		},
-		"testMatch": [
-			"**/__tests__/**/?(*.)+(spec|test).[jt]s?(x)"
-		],
-		"transformIgnorePatterns": [
-			"/node_modules/(?!react-leaflet|@react-leaflet|leaflet)/"
-		]
+		"rollup": "^4.71.0",
+		"rollup-plugin-esbuild": "^6.2.1",
+		"vitest": "^4.1.6"
 	}
 }
